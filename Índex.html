@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMIEP 2026 — Agenda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#6B1E2A;
+    --wine-dark:#4A1420;
+    --wine-soft:#8C3244;
+    --parchment:#F6EEE0;
+    --parchment-warm:#EFE1C7;
+    --parchment-line:#E4D3AE;
+    --ink:#2A2118;
+    --ink-soft:#5A4E40;
+    --gold:#B4884B;
+    --gold-light:#D9B676;
+
+    --c-aniversario:#B4884B;
+    --c-festa:#A23E4C;
+    --c-congresso:#556B4F;
+    --c-culto:#3E5C6B;
+    --c-especial:#6B4A6B;
+    --c-administrativo:#4A3F35;
+    --c-casamento:#C2707E;
+    --c-documentacao:#7A6A55;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Karla',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+  }
+
+  /* subtle paper texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(107,30,42,0.035), transparent 45%),
+      radial-gradient(circle at 80% 60%, rgba(180,136,75,0.05), transparent 50%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  a{color:inherit;}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    padding:64px 24px 40px;
+    text-align:center;
+    background:
+      linear-gradient(180deg, var(--wine-dark) 0%, var(--wine) 55%, var(--wine-soft) 100%);
+    color:var(--parchment);
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-1px; height:26px;
+    background:
+      linear-gradient(135deg, transparent 75%, var(--parchment) 76%) 0 0/26px 26px repeat-x,
+      linear-gradient(-135deg, transparent 75%, var(--parchment) 76%) 0 0/26px 26px repeat-x;
+    background-position: 0 100%, 13px 100%;
+  }
+  .eyebrow{
+    font-family:'Karla',sans-serif;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--gold-light);
+    font-weight:700;
+    margin:0 0 14px;
+  }
+  h1.hero-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-style:normal;
+    font-size:clamp(40px,8vw,76px);
+    line-height:1;
+    margin:0;
+    letter-spacing:-.01em;
+  }
+  h1.hero-title em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--gold-light);
+  }
+  .hero-sub{
+    max-width:520px;
+    margin:20px auto 0;
+    font-size:16px;
+    line-height:1.55;
+    color:#EAD9CB;
+  }
+  .hero-seal{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top:28px;
+    padding:9px 18px;
+    border:1px solid rgba(217,182,118,0.5);
+    border-radius:999px;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+  }
+  .hero-seal .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-light);}
+
+  /* ---------- CONTROLS ---------- */
+  .controls-wrap{
+    position:sticky; top:0; z-index:30;
+    background:var(--parchment);
+    border-bottom:1px solid var(--parchment-line);
+    padding-top:18px;
+  }
+  .controls{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 20px 16px;
+  }
+  .search-row{
+    display:flex; gap:10px; margin-bottom:14px;
+  }
+  .search-row input{
+    flex:1;
+    font-family:'Karla',sans-serif;
+    font-size:15px;
+    padding:11px 16px;
+    border-radius:10px;
+    border:1px solid var(--parchment-line);
+    background:#fff;
+    color:var(--ink);
+  }
+  .search-row input:focus{
+    outline:2px solid var(--gold);
+    outline-offset:1px;
+  }
+  .search-row input::placeholder{color:#9C8E7A;}
+
+  .tabs{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding-bottom:4px;
+    scrollbar-width:thin;
+  }
+  .tabs::-webkit-scrollbar{height:5px;}
+  .tabs::-webkit-scrollbar-thumb{background:var(--parchment-line); border-radius:4px;}
+  .tab-btn{
+    flex:0 0 auto;
+    font-family:'Karla',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:.03em;
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid var(--parchment-line);
+    background:#fff;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .tab-btn:hover{border-color:var(--gold);}
+  .tab-btn.active{
+    background:var(--wine);
+    border-color:var(--wine);
+    color:#fff;
+  }
+  .tab-btn .count{
+    opacity:.7;
+    font-weight:400;
+    margin-left:4px;
+  }
+
+  .legend{
+    display:flex; flex-wrap:wrap; gap:8px 16px;
+    margin-top:14px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .legend button{
+    all:unset;
+    display:inline-flex; align-items:center; gap:6px;
+    cursor:pointer;
+    padding:3px 4px;
+    border-radius:6px;
+  }
+  .legend button.off{opacity:.35;}
+  .legend .sw{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+
+  /* ---------- MAIN ---------- */
+  main{
+    position:relative; z-index:1;
+    max-width:920px;
+    margin:0 auto;
+    padding:8px 20px 100px;
+  }
+
+  .month-section{
+    padding-top:46px;
+    scroll-margin-top:150px;
+  }
+  .month-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:22px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:10px;
+  }
+  .month-badge{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:.06em;
+    background:var(--ink);
+    color:var(--parchment);
+    border-radius:999px;
+    width:40px;height:40px;
+    display:flex; align-items:center; justify-content:center;
+    flex:0 0 auto;
+  }
+  .month-head h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(26px,4vw,34px);
+    margin:0;
+    flex:1;
+  }
+  .month-empty-note{
+    font-size:13px;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+
+  .event-list{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+
+  .event{
+    display:grid;
+    grid-template-columns:64px 4px 1fr;
+    gap:0 18px;
+    padding:16px 4px;
+    border-bottom:1px solid var(--parchment-line);
+    opacity:0;
+    transform:translateY(10px);
+    animation:rise .5s ease forwards;
+  }
+  @keyframes rise{ to{opacity:1; transform:none;} }
+
+  .event .day{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:26px;
+    line-height:1.1;
+    color:var(--wine);
+    padding-top:2px;
+  }
+  .event .day small{
+    display:block;
+    font-family:'Karla',sans-serif;
+    font-weight:700;
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .event .bar{
+    border-radius:3px;
+    align-self:stretch;
+  }
+  .event .body h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:18px;
+    margin:0 0 4px;
+    line-height:1.3;
+  }
+  .event .meta{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+  .event .meta strong{color:var(--ink);font-weight:600;}
+  .event .tag{
+    display:inline-block;
+    margin-top:8px;
+    font-size:11px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    font-weight:700;
+    padding:3px 9px;
+    border-radius:999px;
+  }
+
+  .event.hidden{display:none;}
+
+  /* footer */
+  footer{
+    text-align:center;
+    padding:40px 20px 60px;
+    color:var(--ink-soft);
+    font-size:13px;
+  }
+  footer .flourish{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:20px;
+    color:var(--wine);
+    margin-bottom:8px;
+  }
+
+  .no-results{
+    display:none;
+    text-align:center;
+    padding:60px 20px;
+    color:var(--ink-soft);
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:18px;
+  }
+
+  @media (max-width:520px){
+    .event{grid-template-columns:52px 4px 1fr;}
+    .event .day{font-size:21px;}
+    header.hero{padding:52px 18px 34px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">Convenção · Ministérios · Igrejas</p>
+  <h1 class="hero-title">COMIEP <em>2026</em></h1>
+  <p class="hero-sub">Agenda anual de festas, aniversários, congressos e assembleias das igrejas e ministérios da convenção.</p>
+  <div class="hero-seal"><span class="dot"></span> Janeiro a Dezembro</div>
+</header>
+
+<div class="controls-wrap">
+  <div class="controls">
+    <div class="search-row">
+      <input id="search" type="text" placeholder="Buscar por pastor, igreja, cidade ou evento…">
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
+
+<main id="main"></main>
+
+<p class="no-results" id="noResults">Nenhum compromisso encontrado.</p>
+
+<footer>
+  <div class="flourish">“Tudo, porém, seja feito com decência e ordem.”</div>
+  1 Coríntios 14:40 — Agenda COMIEP 2026
+</footer>
+
+<script>
+const CATS = {
+  aniversario:   { label:"Aniversário",     color:"var(--c-aniversario)"   },
+  festa:         { label:"Festa",           color:"var(--c-festa)"         },
+  congresso:     { label:"Congresso/Encontro", color:"var(--c-congresso)"  },
+  culto:         { label:"Culto especial",  color:"var(--c-culto)"         },
+  especial:      { label:"Marco especial",  color:"var(--c-especial)"      },
+  administrativo:{ label:"Administrativo",  color:"var(--c-administrativo)"},
+  casamento:     { label:"Casamento",       color:"var(--c-casamento)"     },
+  documentacao:  { label:"Documentação",    color:"var(--c-documentacao)"  },
+};
+
+const AGENDA = [
+["Janeiro",[
+  {dia:"17", titulo:"Culto com a Pastora Fátima", cat:"culto"},
+  {dia:"24", titulo:"Aniversário da igreja do Pastor Valdeci", local:"Igarapé-Açu", cat:"aniversario"},
+  {dia:"26", titulo:"7 anos da Igreja de Breves", local:"Marajó", pessoa:"Pr. Tadeu", cat:"aniversario"},
+  {dia:"24", titulo:"Aniversário da igreja do Pr. Marcelo", cat:"aniversario"},
+]],
+["Fevereiro",[
+  {dia:"6", titulo:"Lançamento da Pedra Fundamental", local:"Igarapé-Açu", pessoa:"Pr. Jesiel", cat:"especial"},
+  {dia:"17", titulo:"12ª AGO", local:"Igarapé-Açu", cat:"administrativo"},
+  {dia:"20–22", titulo:"Festa da Igreja AD Tanque de Betesda", pessoa:"Pr. Humbelino", cat:"festa"},
+  {dia:"28", titulo:"Festa na igreja do Pr. Edvan", local:"Icoaraci", cat:"festa"},
+]],
+["Março",[
+  {dia:"7", titulo:"Consagração e entrega de documentos", local:"Igreja Assembleia de Deus Pentecostal Estrela de Davi", cat:"especial"},
+  {dia:"11", titulo:"Aniversário da igreja do Pr. Eloy", local:"Breves", cat:"aniversario"},
+  {dia:"17", titulo:"Casamento", pessoa:"Pr. Humbelino", detalhe:"Cerimônia pelo Pastor Bruno", cat:"casamento"},
+  {dia:"28", titulo:"Culto pré-retiro", cat:"culto"},
+]],
+["Abril",[
+  {dia:"4", titulo:"Congresso de Jovens", local:"Igarapé-Açu", pessoa:"Pr. Adriano", detalhe:"Jovens no louvor, pastor ministrando", cat:"congresso"},
+  {dia:"10–12", titulo:"1º Aviva Jovem", cat:"congresso"},
+]],
+["Maio",[
+  {dia:"9", titulo:"Festa na AD Nova Israel", detalhe:"Pregador: Pr. Bruno", cat:"festa"},
+  {dia:"13", titulo:"Aniversário do Pastor Humbelino", detalhe:"Intimação", cat:"aniversario"},
+  {dia:"16", titulo:"Coral de Débora", local:"Igreja da Pastora Carla", cat:"culto"},
+  {dia:"23–24", titulo:"Aniversário do Círculo de Oração", local:"AD Casa do Oleiro", cat:"aniversario"},
+  {dia:"30", titulo:"Aniversário da Igreja Monte Horebe", local:"Rio Cabresto", pessoa:"Pr. Ronaldo", cat:"aniversario"},
+  {dia:"30", titulo:"Mocidade no louvor", local:"Igreja do Pastor Miguel — Marituba", cat:"culto"},
+  {dia:"31", titulo:"Entrega de documentos", local:"Benevides", pessoa:"Pr. Tiago", detalhe:"Solicitar ao Pr. Naucivam para representar a convenção", cat:"documentacao"},
+]],
+["Junho",[
+  {dia:"6", titulo:"Aniversário dos Varões", local:"AD Casa do Oleiro", cat:"aniversario"},
+  {dia:"8", titulo:"Culto Bom Samaritano", local:"Icoaraci", cat:"culto"},
+  {dia:"20", titulo:"Aniversário da Convenção", cat:"especial"},
+  {dia:"27", titulo:"Caravana", local:"Parauapebas", cat:"congresso"},
+]],
+["Julho",[
+  {dia:"4", titulo:"Aniversário da igreja do Pr. Adriano", local:"Igarapé-Açu", cat:"aniversario"},
+  {dia:"11", titulo:"Aniversário da igreja do Pastor Sandoval Braga", local:"Rua 1º de Maio, bairro Portelinha", cat:"aniversario"},
+  {dia:"25", titulo:"Festa de Missões", local:"Igreja de Missões AD Igarapé-Açu", detalhe:"Pregador: Pr. Bruno", cat:"festa"},
+]],
+["Agosto",[
+  {dia:"15", titulo:"Aniversário do ministério IPFD", pessoa:"Pr. Luciano", cat:"aniversario"},
+  {dia:"22–23", titulo:"Festa do Grupo de Varões", pessoa:"Pr. Humbelino", cat:"festa"},
+  {dia:"29–30", titulo:"Aniversário do Grupo de Jovens", local:"AD Casa do Oleiro", cat:"aniversario"},
+  {dia:"29", titulo:"2º aniversário do Círculo de Oração da IPAD", local:"Igreja Peniel", detalhe:"Solicitamos um pastor da diretoria para representar a convenção", cat:"documentacao"},
+]],
+["Setembro",[
+  {dia:"4–7", titulo:"2ª Edição Aviva Jovens", cat:"congresso"},
+  {dia:"18–19", titulo:"Aniversário da igreja do Pastor Eloy", local:"Breves", cat:"aniversario"},
+  {dia:"26", titulo:"Aniversário da igreja da Pastora Carla", cat:"aniversario"},
+]],
+["Outubro",[
+  {dia:"—", titulo:"5º Encontro de Mulheres COMIEP", detalhe:"Data a definir", cat:"especial"},
+  {dia:"17–18", titulo:"Aniversário do Grupo de Crianças", local:"AD Casa do Oleiro", cat:"aniversario"},
+]],
+["Novembro",[
+  {dia:"1", titulo:"Festa da igreja do Pr. Gedeal", local:"Breves — Marajó", cat:"festa"},
+  {dia:"14", titulo:"Aniversário da igreja do Pastor Miguel", local:"Marituba", cat:"aniversario"},
+  {dia:"21–22", titulo:"Aniversário da Igreja AD Casa do Oleiro", cat:"aniversario"},
+  {dia:"28", titulo:"Aniversário da igreja da Pastora Rosivleia", local:"Igarapé-Açu", cat:"aniversario"},
+]],
+["Dezembro",[
+  {dia:"5", titulo:"12ª AGM", cat:"administrativo"},
+]],
+];
+
+const MONTH_ABBR = { "Janeiro":"JAN","Fevereiro":"FEV","Março":"MAR","Abril":"ABR","Maio":"MAI","Junho":"JUN",
+  "Julho":"JUL","Agosto":"AGO","Setembro":"SET","Outubro":"OUT","Novembro":"NOV","Dezembro":"DEZ" };
+
+const main = document.getElementById('main');
+const tabsEl = document.getElementById('tabs');
+const legendEl = document.getElementById('legend');
+const searchEl = document.getElementById('search');
+const noResultsEl = document.getElementById('noResults');
+
+let activeCatsOff = new Set(); // categories toggled off
+
+function eventMeta(ev){
+  const bits = [];
+  if(ev.pessoa) bits.push(`<strong>${ev.pessoa}</strong>`);
+  if(ev.local) bits.push(ev.local);
+  if(ev.detalhe) bits.push(ev.detalhe);
+  return bits.join(' · ');
+}
+
+function render(){
+  main.innerHTML = '';
+  tabsEl.innerHTML = '';
+
+  AGENDA.forEach(([mes, eventos], idx)=>{
+    // tab
+    const tab = document.createElement('button');
+    tab.className = 'tab-btn';
+    tab.innerHTML = `${mes}<span class="count">${eventos.length}</span>`;
+    tab.addEventListener('click', ()=>{
+      document.getElementById('sec-'+idx).scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    tabsEl.appendChild(tab);
+
+    // section
+    const section = document.createElement('section');
+    section.className = 'month-section';
+    section.id = 'sec-'+idx;
+
+    const head = document.createElement('div');
+    head.className = 'month-head';
+    head.innerHTML = `<span class="month-badge">${MONTH_ABBR[mes]}</span><h2>${mes}</h2>`;
+    section.appendChild(head);
+
+    const list = document.createElement('div');
+    list.className = 'event-list';
+
+    eventos.forEach((ev, i)=>{
+      const c = CATS[ev.cat];
+      const item = document.createElement('div');
+      item.className = 'event';
+      item.style.animationDelay = (i*0.03)+'s';
+      item.dataset.cat = ev.cat;
+      item.dataset.search = [ev.titulo, ev.local, ev.pessoa, ev.detalhe, mes].filter(Boolean).join(' ').toLowerCase();
+      item.innerHTML = `
+        <div class="day">${ev.dia}<small>${mes.slice(0,3)}</small></div>
+        <div class="bar" style="background:${c.color}"></div>
+        <div class="body">
+          <h3>${ev.titulo}</h3>
+          <div class="meta">${eventMeta(ev)}</div>
+          <span class="tag" style="background:${c.color}22; color:${c.color}">${c.label}</span>
+        </div>
+      `;
+      list.appendChild(item);
+    });
+
+    section.appendChild(list);
+    main.appendChild(section);
+  });
+
+  // legend
+  legendEl.innerHTML = '';
+  Object.entries(CATS).forEach(([key,c])=>{
+    const btn = document.createElement('button');
+    btn.innerHTML = `<span class="sw" style="background:${c.color}"></span>${c.label}`;
+    btn.addEventListener('click', ()=>{
+      if(activeCatsOff.has(key)) activeCatsOff.delete(key);
+      else activeCatsOff.add(key);
+      btn.classList.toggle('off');
+      applyFilters();
+    });
+    legendEl.appendChild(btn);
+  });
+}
+
+function applyFilters(){
+  const q = searchEl.value.trim().toLowerCase();
+  let visibleTotal = 0;
+  document.querySelectorAll('.month-section').forEach(section=>{
+    let visibleInSection = 0;
+    section.querySelectorAll('.event').forEach(ev=>{
+      const matchesSearch = !q || ev.dataset.search.includes(q);
+      const matchesCat = !activeCatsOff.has(ev.dataset.cat);
+      const show = matchesSearch && matchesCat;
+      ev.classList.toggle('hidden', !show);
+      if(show) visibleInSection++;
+    });
+    section.style.display = visibleInSection === 0 ? 'none' : '';
+    visibleTotal += visibleInSection;
+  });
+  noResultsEl.style.display = visibleTotal === 0 ? 'block' : 'none';
+}
+
+searchEl.addEventListener('input', applyFilters);
+
+render();
+
+// highlight active tab on scroll
+const sections = ()=>Array.from(document.querySelectorAll('.month-section'));
+const tabButtons = ()=>Array.from(tabsEl.children);
+window.addEventListener('scroll', ()=>{
+  const secs = sections();
+  let current = 0;
+  secs.forEach((s,i)=>{
+    if(s.getBoundingClientRect().top - 160 <= 0) current = i;
+  });
+  tabButtons().forEach((t,i)=>t.classList.toggle('active', i===current));
+}, {passive:true});
+</script>
+
+</body>
+</html>
